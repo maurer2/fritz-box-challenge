@@ -3,7 +3,7 @@ import * as z from 'zod';
 
 export const env = createEnv({
   server: {
-    URL_BOX_STATUS: z.url().trim().nonempty(),
+    URL_BOX_STATUS: z.url().trim(),
     MOCK_FILE_NAME: z.string().trim().nonempty(),
   },
   clientPrefix: 'VITE_',
