@@ -1,7 +1,10 @@
+import { useEffect } from 'react';
 import { useIsFetching } from '@tanstack/react-query';
 import { useRouteContext } from '@tanstack/react-router';
 
 import { InfoBarWrapper } from './InfoBar.styles';
+
+const messageIsFetching = 'New box data is being fetched';
 
 function InfoBar() {
   const { getStatusFieldsFromBoxQueryOptions } = useRouteContext({ from: '__root__' });
@@ -9,18 +12,15 @@ function InfoBar() {
     queryKey: getStatusFieldsFromBoxQueryOptions.queryKey,
   });
 
-  const isFetching = numberOFetches > 0;
+  const shouldShowInfoBar = numberOFetches > 0;
 
-  return (
-    <InfoBarWrapper
-      $isActive={isFetching}
-      role={isFetching ? 'status' : undefined}
-      aria-live={isFetching ? 'polite' : undefined}
-      aria-atomic="true"
-    >
-      {isFetching ? 'New box data is being fetched' : ''}
-    </InfoBarWrapper>
-  );
+  useEffect(() => {
+    if (shouldShowInfoBar) {
+      document.ariaNotify?.(messageIsFetching, { priority: 'normal' });
+    }
+  }, [shouldShowInfoBar]);
+
+  return shouldShowInfoBar ? <InfoBarWrapper>{messageIsFetching}</InfoBarWrapper> : null;
 }
 
 export { InfoBar };

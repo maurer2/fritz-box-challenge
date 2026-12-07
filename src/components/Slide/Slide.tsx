@@ -17,7 +17,8 @@ const Slide = (props: SlideProps) => {
   const key = match(props)
     .with({ type: 'success' }, ({ text }) => `${title}-${text}`)
     .otherwise(({ type: state }) => `${title}-${state}`);
-  const slideText = match(props)
+  const content = match(props)
+    // only used when a loader in a slide is used
     .with({ type: 'loading' }, () => (
       <SlideText>
         <SlideTextSkeleton label={title} />
@@ -45,7 +46,7 @@ const Slide = (props: SlideProps) => {
       <SlideTitle aria-label={title}>
         <TextFit text={title} />
       </SlideTitle>
-      {slideText}
+      {content}
     </SlideWrapper>
   );
 };
