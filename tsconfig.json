@@ -6,7 +6,8 @@
     "module": "esnext",
     "target": "esnext",
     "jsx": "react-jsx",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    // "lib": ["dom", "dom.iterable", "esnext"], // restore when ariaNotify is supported
+    "lib": ["esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -20,7 +21,7 @@
     "allowImportingTsExtensions": true,
     "noFallthroughCasesInSwitch": true,
     "erasableSyntaxOnly": true,
-    "types": ["vite/client", "node"],
+    "types": ["vite/client", "node", "web"], // remove "web" when ariaNotify is supported
     "noUncheckedIndexedAccess": false // todo
   },
   "include": ["./src/**/*", "./scripts/**/*"],
